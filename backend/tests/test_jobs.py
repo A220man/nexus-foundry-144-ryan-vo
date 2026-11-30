@@ -263,5 +263,7 @@ async def test_create_agent_job_validation(async_client):
     try:
         job_invalid = AgentJobCreate(job_type="invalid_type")
         assert False, "Should have raised ValidationError"
-    except Exception:
-        pass  # Expected
+    except Exception as e:
+        from pydantic import ValidationError
+        assert isinstance(e, ValidationError)
+        assert "job_type" in str(e)
