@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -63,6 +67,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - No hardcoded secrets or demo mode in production
 
 ## [Unreleased]
+
+### Fixed
+- Added webhook_url column to Job model (backend/app/models/job.py)
+- Updated create_job endpoint to pass webhook_url from JobCreate schema
+- Updated create_agent_job endpoint to pass webhook_url from AgentJobCreate schema
 
 ### Planned
 - Headless browser video rendering engine
