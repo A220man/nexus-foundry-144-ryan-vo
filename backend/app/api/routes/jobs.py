@@ -103,6 +103,7 @@ async def create_agent_job(
         duration=job_data.duration,
         format=job_data.format,
         status=JobStatus.PENDING,
+        webhook_url=job_data.webhook_url,
     )
     db.add(job)
     db.commit()
@@ -228,6 +229,7 @@ async def create_job(
         duration=job_data.duration,
         format=job_data.format,
         status=JobStatus.PENDING,
+        webhook_url=job_data.webhook_url,
     )
     db.add(job)
     db.commit()
