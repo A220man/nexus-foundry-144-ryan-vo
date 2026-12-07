@@ -267,3 +267,56 @@ async def test_create_agent_job_validation(async_client):
         from pydantic import ValidationError
         assert isinstance(e, ValidationError)
         assert "job_type" in str(e)
+    
+    # Test all fields with valid values
+    job = AgentJobCreate(
+        job_type=JobType.HTML_TO_VIDEO,
+        input_html='<html><body>Hello</body></html>',
+        input_css='body { color: red; }',
+        input_json={'key': 'value'},
+        width=1280,
+        height=720,
+        fps=24,
+        duration=5.5,
+        format='webm',
+        webhook_url='https://example.com/webhook',
+    )
+    assert job.job_type == JobType.HTML_TO_VIDEO
+    assert job.input_html == '<html><body>Hello</body></html>'
+    assert job.input_css == 'body { color: red; }'
+    assert job.input_json == {'key': 'value'}
+    assert job.width == 1280
+    assert job.height == 720
+    assert job.fps == 24
+    assert job.duration == 5.5
+    assert job.format == 'webm'
+    assert job.webhook_url == 'https://example.com/webhook'
+    
+    # Test validation constraints
+    try:
+        bad_width = AgentJobCreate(width=50)  # ge=100
+        assert False, "width=50 should raise ValidationError"
+    except Exception as e:
+        from pydantic import ValidationError
+        assert isinstance(e, ValidationError)
+    
+    try:
+        bad_format = AgentJobCreate(format='avi')  # pattern='^(mp4|webm)\$'
+        assert False, "format=avi should raise ValidationError"
+    except Exception as e:
+        from pydantic import ValidationError
+        assert isinstance(e, ValidationError)
+    
+    try:
+        bad_fps = AgentJobCreate(fps=200)  # le=120
+        assert False, "fps=200 should raise ValidationError"
+    except Exception as e:
+        from pydantic import ValidationError
+        assert isinstance(e, ValidationError)
+    
+    try:
+        bad_duration = AgentJobCreate(duration=0.05)  # ge=0.1
+        assert False, "duration=0.05 should raise ValidationError"
+    except Exception as e:
+        from pydantic import ValidationError
+        assert isinstance(e, ValidationError)

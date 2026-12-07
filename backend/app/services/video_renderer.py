@@ -251,7 +251,7 @@ class VideoRenderer:
             )
         
         # Run ffmpeg asynchronously
-        await asyncio.get_event_loop().run_in_executor(
+        await asyncio.get_running_loop().run_in_executor(
             None, lambda: ffmpeg.run(stream, overwrite_output=True, quiet=True)
         )
 
