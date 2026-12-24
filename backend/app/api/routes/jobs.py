@@ -129,6 +129,12 @@ class JobCreate(BaseModel):
     format: str = Field(default="mp4", pattern="^(mp4|webm)$")
     webhook_url: Optional[str] = None
 
+    model_config = {
+        "json_schema_extra": {
+            "description": "Request model for web UI video job creation"
+        }
+    }
+
 
 # Standard job list response
 class JobListResponse(BaseModel):
