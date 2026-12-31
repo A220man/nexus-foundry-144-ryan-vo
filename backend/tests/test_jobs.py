@@ -320,3 +320,47 @@ async def test_create_agent_job_validation(async_client):
     except Exception as e:
         from pydantic import ValidationError
         assert isinstance(e, ValidationError)
+
+@pytest.mark.asyncio
+async def test_create_agent_job(async_client):
+    """Test creating a video generation job via the agent API."""
+    from app.models.job import JobType
+    
+    # Test creating an agent job with valid inputs
+    response = await async_client.post(
+        "/api/jobs/agent",
+        json={
+            "job_type": "html_to_video",
+            "input_html": "<h1>Test</h1>",
+            "format": "mp4",
+        },
+    )
+    assert response.status_code == 201
+    data = response.json()
+    assert data["job_type"] == "html_to_video"
+    assert data["status"] == "pending"
+    assert "id" in data
+    assert data["format"] == "mp4"
+    
+    # Test creating an agent job with scene_render job type
+    response = await async_client.post(
+        "/api/jobs/agent",
+        json={
+            "job_type": "scene_render",
+            "format": "webm",
+        },
+    )
+    assert response.status_code == 201
+    data = response.json()
+    assert data["job_type"] == "scene_render"
+    assert data["format"] == "webm"
+    
+    # Test creating an agent job with default values
+    response = await async_client.post(
+        "/api/jobs/agent",
+        json={},
+    )
+    assert response.status_code == 201
+    data = response.json()
+    assert data["job_type"] == "html_to_video"  # default
+    assert data["format"] == "mp4"  # default
